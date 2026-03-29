@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Weekly Habit Summary</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);padding:36px 48px;text-align:center;">
+              <p style="margin:0 0 8px;color:rgba(255,255,255,0.8);font-size:13px;text-transform:uppercase;letter-spacing:1px;">Weekly Summary</p>
+              <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:700;">Your week in habits</h1>
+            </td>
+          </tr>
+
+          <!-- Big Completion Rate -->
+          <tr>
+            <td style="padding:40px 48px 0;text-align:center;">
+              <div style="font-size:64px;font-weight:900;color:#6366f1;line-height:1;">{{weeklyCompletionRate}}%</div>
+              <p style="margin:6px 0 0;font-size:16px;color:#4b5563;">completion rate this week</p>
+
+              <!-- Stats row -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin:28px 0;">
+                <tr>
+                  <td width="33%" style="text-align:center;padding:16px;background:#f9fafb;border-radius:10px;margin-right:8px;">
+                    <div style="font-size:28px;font-weight:800;color:#6366f1;">{{completedCount}}</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:4px;">completed</div>
+                  </td>
+                  <td width="4%"></td>
+                  <td width="33%" style="text-align:center;padding:16px;background:#f9fafb;border-radius:10px;">
+                    <div style="font-size:28px;font-weight:800;color:#1f2937;">{{totalDue}}</div>
+                    <div style="font-size:12px;color:#6b7280;margin-top:4px;">total due</div>
+                  </td>
+                  <td width="4%"></td>
+                  <td width="33%" style="text-align:center;padding:16px;background:#fef3c7;border-radius:10px;">
+                    <div style="font-size:28px;font-weight:800;color:#92400e;">{{longestStreak}}</div>
+                    <div style="font-size:12px;color:#92400e;margin-top:4px;">best streak</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Top Habit -->
+          {{#if topHabit}}
+          <tr>
+            <td style="padding:0 48px 24px;">
+              <div style="background:linear-gradient(135deg,#ede9fe,#ddd6fe);border-radius:10px;padding:18px 22px;">
+                <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#7c3aed;text-transform:uppercase;letter-spacing:0.5px;">⭐ Top Habit This Week</p>
+                <p style="margin:0;font-size:16px;font-weight:700;color:#4c1d95;">{{topHabit.title}}</p>
+                <p style="margin:4px 0 0;font-size:13px;color:#6d28d9;">{{topHabit.completedThisWeek}} / 7 days completed</p>
+              </div>
+            </td>
+          </tr>
+          {{/if}}
+
+          <!-- Habit Breakdown Table -->
+          <tr>
+            <td style="padding:0 48px 32px;">
+              <h3 style="margin:0 0 14px;font-size:15px;font-weight:600;color:#111827;">Habit Breakdown</h3>
+              <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+                <tr style="background:#f9fafb;">
+                  <th style="text-align:left;padding:10px 12px;font-size:12px;font-weight:600;color:#6b7280;border-bottom:1px solid #e5e7eb;">Habit</th>
+                  <th style="text-align:center;padding:10px 12px;font-size:12px;font-weight:600;color:#6b7280;border-bottom:1px solid #e5e7eb;">Done</th>
+                  <th style="text-align:center;padding:10px 12px;font-size:12px;font-weight:600;color:#6b7280;border-bottom:1px solid #e5e7eb;">Streak</th>
+                </tr>
+                {{#each habitBreakdown}}
+                <tr>
+                  <td style="padding:12px;font-size:14px;color:#1f2937;border-bottom:1px solid #f3f4f6;">
+                    {{#if this.icon}}<span style="margin-right:8px;">{{this.icon}}</span>{{/if}}{{this.title}}
+                  </td>
+                  <td style="text-align:center;padding:12px;font-size:14px;border-bottom:1px solid #f3f4f6;">
+                    <span style="font-weight:600;color:{{#if this.perfect}}#059669{{else}}#6b7280{{/if}}">
+                      {{this.completedThisWeek}}
+                    </span>
+                  </td>
+                  <td style="text-align:center;padding:12px;font-size:14px;border-bottom:1px solid #f3f4f6;">
+                    {{#if this.currentStreak}}
+                      <span style="color:#92400e;">🔥 {{this.currentStreak}}</span>
+                    {{else}}
+                      <span style="color:#d1d5db;">—</span>
+                    {{/if}}
+                  </td>
+                </tr>
+                {{/each}}
+              </table>
+            </td>
+          </tr>
+
+          <!-- CTA -->
+          <tr>
+            <td style="padding:0 48px 40px;text-align:center;">
+              <p style="margin:0 0 20px;font-size:15px;line-height:1.6;color:#4b5563;font-style:italic;">
+                "{{motivationalQuote}}"
+              </p>
+              <a href="{{appUrl}}"
+                 style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#ffffff;text-decoration:none;padding:13px 36px;border-radius:8px;font-size:15px;font-weight:600;">
+                View Full Dashboard
+              </a>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background:#f9fafb;padding:20px 48px;text-align:center;border-top:1px solid #e5e7eb;">
+              <p style="margin:0;font-size:12px;color:#9ca3af;">
+                © {{year}} HabitFlow · <a href="{{preferencesUrl}}" style="color:#6366f1;text-decoration:none;">Manage notifications</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

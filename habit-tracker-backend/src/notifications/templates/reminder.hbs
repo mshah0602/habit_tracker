@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your habits are waiting</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:40px 0;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
+
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);padding:32px 48px;text-align:center;">
+              <p style="margin:0 0 6px;color:rgba(255,255,255,0.8);font-size:13px;text-transform:uppercase;letter-spacing:1px;">Daily Check-In</p>
+              <h1 style="margin:0;color:#ffffff;font-size:26px;font-weight:700;">
+                {{incompleteCount}} habit{{#if plural}}s{{/if}} waiting for you
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:40px 48px;color:#1f2937;">
+              <p style="margin:0 0 28px;font-size:15px;line-height:1.6;color:#4b5563;">
+                Hey {{name}} 👋 — you still have habits left to check in today. Keep your streak alive!
+              </p>
+
+              <!-- Habit list -->
+              {{#each habits}}
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:12px;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr>
+                        <td style="vertical-align:middle;">
+                          <span style="font-size:20px;margin-right:10px;">{{this.icon}}</span>
+                          <strong style="font-size:15px;color:#111827;">{{this.title}}</strong>
+                        </td>
+                        <td align="right" style="white-space:nowrap;">
+                          {{#if this.current_streak}}
+                          <span style="display:inline-block;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;">
+                            🔥 {{this.current_streak}} day streak
+                          </span>
+                          {{else}}
+                          <span style="display:inline-block;background:#f3f4f6;color:#6b7280;padding:4px 10px;border-radius:20px;font-size:12px;">
+                            No streak yet
+                          </span>
+                          {{/if}}
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              {{/each}}
+
+              <!-- CTA -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-top:32px;">
+                <tr>
+                  <td align="center">
+                    <a href="{{appUrl}}"
+                       style="display:inline-block;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#ffffff;text-decoration:none;padding:14px 40px;border-radius:8px;font-size:16px;font-weight:600;">
+                      Check In Now →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:24px 0 0;font-size:13px;color:#9ca3af;text-align:center;">
+                Consistency is everything. You've got this!
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="background:#f9fafb;padding:20px 48px;text-align:center;border-top:1px solid #e5e7eb;">
+              <p style="margin:0;font-size:12px;color:#9ca3af;">
+                © {{year}} HabitFlow · <a href="{{preferencesUrl}}" style="color:#6366f1;text-decoration:none;">Manage notifications</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
